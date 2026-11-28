@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ayatana Appindicator
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/ayatana-appindicator
+StartupNotify=false
+Terminal=false
+OnlyShowIn=MATE;XFCE;Budgie;
+NoDisplay=true

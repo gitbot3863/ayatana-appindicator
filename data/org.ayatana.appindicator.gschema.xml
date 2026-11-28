@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="ayatana-appindicator">
+    <schema id="org.ayatana.appindicator" path="/org/ayatana/appindicator/">
+        <key name="ordering-index-overrides" type="a{si}">
+            <default>{'nm-applet': 1, 'gnome-power-manager': 2}</default>
+            <summary>Indicator ordering index overrides</summary>
+            <description>Overrides the default ordering index of indicators.</description>
+        </key>
+    </schema>
+</schemalist>

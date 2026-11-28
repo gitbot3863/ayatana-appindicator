@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<node name="/">
+    <interface name="org.ayatana.indicator.application.service">
+        <method name="GetApplications">
+            <arg type="a(sisosssssssss)" name="applications" direction="out" />
+        </method>
+        <method name="ApplicationScrollEvent">
+            <arg type="s" name="dbusaddress" direction="in" />
+            <arg type="s" name="dbusobject" direction="in" />
+            <arg type="i" name="delta" direction="in" />
+            <arg type="u" name="direction" direction="in" />
+        </method>
+        <method name="ApplicationSecondaryActivateEvent">
+            <arg type="s" name="dbusaddress" direction="in" />
+            <arg type="s" name="dbusobject" direction="in" />
+            <arg type="u" name="time" direction="in" />
+        </method>
+        <signal name="ApplicationAdded">
+            <arg type="s" name="iconname" direction="out" />
+            <arg type="i" name="position" direction="out" />
+            <arg type="s" name="dbusaddress" direction="out" />
+            <arg type="o" name="dbusobject" direction="out" />
+            <arg type="s" name="iconpath" direction="out" />
+            <arg type="s" name="label" direction="out" />
+            <arg type="s" name="labelguide" direction="out" />
+            <arg type="s" name="accessibledesc" direction="out" />
+            <arg type="s" name="hint" direction="out" />
+            <arg type="s" name="title" direction="out" />
+            <arg type="s" name="tooltipicon" direction="out" />
+            <arg type="s" name="tooltiptitle" direction="out" />
+            <arg type="s" name="tooltipdescription" direction="out" />
+        </signal>
+        <signal name="ApplicationRemoved">
+            <arg type="i" name="position" direction="out" />
+        </signal>
+        <signal name="ApplicationIconChanged">
+            <arg type="i" name="position" direction="out" />
+            <arg type="s" name="icon_name" direction="out" />
+            <arg type="s" name="icon_desc" direction="out" />
+        </signal>
+        <signal name="ApplicationIconThemePathChanged">
+            <arg type="i" name="position" direction="out" />
+            <arg type="s" name="icon_theme_path" direction="out" />
+        </signal>
+        <signal name="ApplicationLabelChanged">
+            <arg type="i" name="position" direction="out" />
+            <arg type="s" name="label" direction="out" />
+            <arg type="s" name="guide" direction="out" />
+        </signal>
+        <signal name="ApplicationTitleChanged">
+            <arg type="i" name="position" direction="out" />
+            <arg type="s" name="title" direction="out" />
+        </signal>
+        <signal name="ApplicationTooltipChanged">
+            <arg type="i" name="position" direction="out" />
+            <arg type="s" name="icon" direction="out" />
+            <arg type="s" name="title" direction="out" />
+            <arg type="s" name="description" direction="out" />
+        </signal>
+    </interface>
+</node>
