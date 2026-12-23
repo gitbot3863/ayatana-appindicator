@@ -744,10 +744,20 @@ static void onDdbusProxy (GObject *pObject G_GNUC_UNUSED, GAsyncResult *pResult,
 
 static gint appSorter (gconstpointer p1, gconstpointer p2, gpointer pUserData G_GNUC_UNUSED)
 {
-    Application *pApp1 = (Application*) p1;
-    Application *pApp2 = (Application*) p2;
+    const Application *pApp1 = p1;
+    const Application *pApp2 = p2;
 
-    return (pApp2->nOrderingIndex / 2) - (pApp1->nOrderingIndex / 2);
+    if (pApp1->nOrderingIndex > pApp2->nOrderingIndex)
+    {
+        return -1;
+    }
+
+    if (pApp1->nOrderingIndex < pApp2->nOrderingIndex)
+    {
+        return 1;
+    }
+
+    return 0;
 }
 
 void applicationServiceAppstoreApplicationAdd (ApplicationServiceAppstore *self, const gchar *sDbusName, const gchar *sDbusObject)
