@@ -5,7 +5,7 @@
 #include "dbus-shared.h"
 #include "ayatana-application-service-xml.h"
 
-G_DEFINE_TYPE_WITH_PRIVATE (ApplicationServiceAppstore, application_service_appstore, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (ApplicationServiceAppstore, applicationServiceAppstore, G_TYPE_OBJECT)
 
 #define STATE2STRING(eState) ((eState) == VISIBLE_STATE_HIDDEN ? "hidden" : "visible")
 
@@ -832,7 +832,7 @@ static void applicationServiceAppstoreDispose (GObject *pObject)
         g_clear_object (&self->pPrivate->pBusCancel);
     }
 
-    G_OBJECT_CLASS (application_service_appstore_parent_class)->dispose (pObject);
+    G_OBJECT_CLASS (applicationServiceAppstore_parent_class)->dispose (pObject);
 }
 
 static void applicationServiceAppstoreFinalize (GObject *pObject)
@@ -840,10 +840,10 @@ static void applicationServiceAppstoreFinalize (GObject *pObject)
     ApplicationServiceAppstore *self = APPLICATION_SERVICE_APPSTORE (pObject);
     g_clear_object (&self->pPrivate->pSettings);
 
-    G_OBJECT_CLASS (application_service_appstore_parent_class)->finalize (pObject);
+    G_OBJECT_CLASS (applicationServiceAppstore_parent_class)->finalize (pObject);
 }
 
-static void application_service_appstore_class_init (ApplicationServiceAppstoreClass *pClass)
+static void applicationServiceAppstore_class_init (ApplicationServiceAppstoreClass *pClass)
 {
     GObjectClass *pObjectClass = G_OBJECT_CLASS (pClass);
     pObjectClass->dispose = applicationServiceAppstoreDispose;
@@ -879,9 +879,9 @@ static void onGetBus (GObject *pObject G_GNUC_UNUSED, GAsyncResult *pResult, gpo
     }
 }
 
-static void application_service_appstore_init (ApplicationServiceAppstore *self)
+static void applicationServiceAppstore_init (ApplicationServiceAppstore *self)
 {
-    self->pPrivate = application_service_appstore_get_instance_private (self);
+    self->pPrivate = applicationServiceAppstore_get_instance_private (self);
     self->pPrivate->lApplications = NULL;
     self->pPrivate->pBusCancel = NULL;
     self->pPrivate->nDbusRegistration = 0;
@@ -1394,7 +1394,7 @@ gchar** applicationServiceAppstoreApplicationGetList (ApplicationServiceAppstore
     return lOut;
 }
 
-ApplicationServiceAppstore* application_service_appstore_new (void)
+ApplicationServiceAppstore* applicationServiceAppstore_new (void)
 {
     GObject *pObject = g_object_new (APPLICATION_SERVICE_APPSTORE_TYPE, NULL);
     ApplicationServiceAppstore *self = APPLICATION_SERVICE_APPSTORE (pObject);

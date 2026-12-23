@@ -9,5 +9,4 @@ install (FILES "${CMAKE_CURRENT_BINARY_DIR}/ayatana-appindicator.desktop" DESTIN
 
 # org.ayatana.appindicator.gschema.xml
 
-find_package (GSettings REQUIRED)
 add_schema ("org.ayatana.appindicator.gschema.xml")

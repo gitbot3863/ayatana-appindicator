@@ -5,7 +5,7 @@
 
 G_BEGIN_DECLS
 
-#define APPLICATION_SERVICE_WATCHER_TYPE (application_service_watcher_get_type ())
+#define APPLICATION_SERVICE_WATCHER_TYPE (applicationServiceWatcher_get_type ())
 #define APPLICATION_SERVICE_WATCHER(pObject) (G_TYPE_CHECK_INSTANCE_CAST ((pObject), APPLICATION_SERVICE_WATCHER_TYPE, ApplicationServiceWatcher))
 #define IS_APPLICATION_SERVICE_WATCHER(pObject) (G_TYPE_CHECK_INSTANCE_TYPE ((pObject), APPLICATION_SERVICE_WATCHER_TYPE))
 
@@ -30,7 +30,7 @@ typedef struct
     void (*status_notifier_host_registered) (ApplicationServiceWatcher *pWatcher, gpointer pData);
 } ApplicationServiceWatcherClass;
 
-GType application_service_watcher_get_type (void);
-ApplicationServiceWatcher* application_service_watcher_new (ApplicationServiceAppstore *pAppstore);
+GType applicationServiceWatcher_get_type (void);
+ApplicationServiceWatcher* applicationServiceWatcher_new (ApplicationServiceAppstore *pAppstore);
 
 G_END_DECLS

@@ -1,12 +1,10 @@
 # ayatana-application-service.xml.h
 # ayatana-application-service.xml.c
 
-find_program (GDBUS_CODEGEN gdbus-codegen REQUIRED)
-
 add_custom_command (
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ayatana-application-service-xml.h" "${CMAKE_CURRENT_BINARY_DIR}/ayatana-application-service-xml.c"
-    COMMAND "${GDBUS_CODEGEN}" --interface-info-header --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-application-service-xml.h" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-application-service.xml"
-    COMMAND "${GDBUS_CODEGEN}" --interface-info-body --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-application-service-xml.c" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-application-service.xml"
+    COMMAND ${GDBUS_CODEGEN} --interface-info-header --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-application-service-xml.h" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-application-service.xml"
+    COMMAND ${GDBUS_CODEGEN} --interface-info-body --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-application-service-xml.c" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-application-service.xml"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-application-service.xml"
     VERBATIM
 )
@@ -16,8 +14,8 @@ add_custom_command (
 
 add_custom_command (
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ayatana-notification-watcher-xml.h" "${CMAKE_CURRENT_BINARY_DIR}/ayatana-notification-watcher-xml.c"
-    COMMAND "${GDBUS_CODEGEN}" --interface-info-header --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-notification-watcher-xml.h" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-notification-watcher.xml"
-    COMMAND "${GDBUS_CODEGEN}" --interface-info-body --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-notification-watcher-xml.c" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-notification-watcher.xml"
+    COMMAND ${GDBUS_CODEGEN} --interface-info-header --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-notification-watcher-xml.h" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-notification-watcher.xml"
+    COMMAND ${GDBUS_CODEGEN} --interface-info-body --output "${CMAKE_CURRENT_BINARY_DIR}/ayatana-notification-watcher-xml.c" "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-notification-watcher.xml"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/ayatana-notification-watcher.xml"
     VERBATIM
 )
@@ -31,11 +29,11 @@ set (SOURCES
     indicator-application.c
 )
 
-add_library ("ayatana-application" SHARED ${SOURCES})
-target_compile_definitions ("ayatana-application" PUBLIC G_LOG_DOMAIN="libayatana-application")
-target_include_directories ("ayatana-application" PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries ("ayatana-application" PRIVATE PkgConfig::PROJECT_LIB)
-pkg_get_variable (INDICATORDIR "ayatana-indicator3-0.4" "indicatordir")
+add_library (ayatana-application SHARED ${SOURCES})
+target_compile_definitions (ayatana-application PUBLIC G_LOG_DOMAIN="libayatana-application")
+target_include_directories (ayatana-application PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries (ayatana-application PRIVATE PkgConfig::PROJECT_LIB)
+pkg_get_variable (INDICATORDIR ayatana-indicator3-0.4 indicatordir)
 install (FILES "${CMAKE_CURRENT_BINARY_DIR}/libayatana-application.so" DESTINATION "${INDICATORDIR}")
 
 # ayatana-appindicator
@@ -50,8 +48,8 @@ set (SOURCES
     application-service.c
 )
 
-add_executable ("ayatana-appindicator" ${SOURCES})
-target_compile_definitions ("ayatana-appindicator" PRIVATE G_LOG_DOMAIN="ayatana-appindicator")
-target_include_directories ("ayatana-appindicator" PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries ("ayatana-appindicator" PRIVATE PkgConfig::PROJECT_BIN)
-install (TARGETS "ayatana-appindicator" RUNTIME DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})
+add_executable (${CMAKE_PROJECT_NAME} ${SOURCES})
+target_compile_definitions (${CMAKE_PROJECT_NAME} PRIVATE G_LOG_DOMAIN="${CMAKE_PROJECT_NAME}")
+target_include_directories (${CMAKE_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries (${CMAKE_PROJECT_NAME} PRIVATE PkgConfig::PROJECT_BIN)
+install (TARGETS ${CMAKE_PROJECT_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")

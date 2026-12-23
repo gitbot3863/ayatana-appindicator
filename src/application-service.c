@@ -10,8 +10,8 @@ static ApplicationServiceWatcher *pWatcher = NULL;
 static void onBusAcquired (GDBusConnection *pConnection G_GNUC_UNUSED, const gchar *sName G_GNUC_UNUSED, gpointer pUserDdata G_GNUC_UNUSED)
 {
     g_debug ("Bus Acquired, building objects");
-    pAppstore = application_service_appstore_new ();
-    pWatcher = application_service_watcher_new (pAppstore);
+    pAppstore = applicationServiceAppstore_new ();
+    pWatcher = applicationServiceWatcher_new (pAppstore);
 }
 
 static void onNameAcquired (GDBusConnection *pConnection G_GNUC_UNUSED, const gchar *sName G_GNUC_UNUSED, gpointer pUserDdata G_GNUC_UNUSED)

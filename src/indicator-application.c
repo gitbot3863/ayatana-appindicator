@@ -6,22 +6,7 @@
 #include "dbus-shared.h"
 #include "dbusmenu.h"
 
-//////////////////////////////////////////////////
-#include <stdio.h>
-
-#define LOG(...) \
-    G_STMT_START \
-    { \
-        FILE *pLog = fopen ("/home/tari/Desktop/debug.log", "a"); \
-        if (pLog != NULL) \
-        { \
-            fprintf (pLog, __VA_ARGS__); \
-            fclose (pLog); \
-        } \
-    } \
-    G_STMT_END
-//////////////////////////////////////////////////
-#define INDICATOR_APPLICATION_TYPE (indicator_application_get_type ())
+#define INDICATOR_APPLICATION_TYPE (indicatorApplication_get_type ())
 #define INDICATOR_APPLICATION(pObject) (G_TYPE_CHECK_INSTANCE_CAST ((pObject), INDICATOR_APPLICATION_TYPE, IndicatorApplication))
 #define IS_INDICATOR_APPLICATION(pObject) (G_TYPE_CHECK_INSTANCE_TYPE ((pObject), INDICATOR_APPLICATION_TYPE))
 
@@ -48,10 +33,10 @@ typedef struct
     IndicatorApplicationPrivate *pPrivate;
 } IndicatorApplication;
 
-GType indicator_application_get_type (void);
+GType indicatorApplication_get_type (void);
 INDICATOR_SET_VERSION
 INDICATOR_SET_TYPE (INDICATOR_APPLICATION_TYPE)
-G_DEFINE_TYPE_WITH_PRIVATE (IndicatorApplication, indicator_application, INDICATOR_OBJECT_TYPE)
+G_DEFINE_TYPE_WITH_PRIVATE (IndicatorApplication, indicatorApplication, INDICATOR_OBJECT_TYPE)
 
 typedef struct {
     IndicatorObjectEntry cEntry;
@@ -247,7 +232,7 @@ static void indicatorApplicationDispose (GObject *pObject)
     }
 
     g_clear_object (&self->pPrivate->pConnection);
-    G_OBJECT_CLASS (indicator_application_parent_class)->dispose (pObject);
+    G_OBJECT_CLASS (indicatorApplication_parent_class)->dispose (pObject);
 
     return;
 }
@@ -284,7 +269,7 @@ static guint getLocation (IndicatorObject *pObject, IndicatorObjectEntry *pEntry
 
 static void indicatorApplicationFinalize (GObject *pObject)
 {
-    G_OBJECT_CLASS (indicator_application_parent_class)->finalize (pObject);
+    G_OBJECT_CLASS (indicatorApplication_parent_class)->finalize (pObject);
 
     return;
 }
@@ -329,7 +314,7 @@ static void entryScrolled (IndicatorObject *pObject, IndicatorObjectEntry *pEntr
     }
 }
 
-static void indicator_application_class_init (IndicatorApplicationClass *pClass)
+static void indicatorApplication_class_init (IndicatorApplicationClass *pClass)
 {
     GObjectClass *pObjectClass = G_OBJECT_CLASS (pClass);
     pObjectClass->dispose = indicatorApplicationDispose;
@@ -807,13 +792,11 @@ static void applicationAdded (IndicatorApplication *self, const gchar *sIconName
 
     if (bGLibMenu)
     {
-///////////////////////////////////////
-//g_file_set_contents ("/home/tari/Desktop/debug.log", "", -1, NULL);
         pApp->pModel = G_MENU_MODEL (g_dbus_menu_model_get (self->pPrivate->pConnection, sDbusAddress, sDbusObject));
 
         // Trigger initial population of the lazy GDBusMenuModel.
         g_signal_connect (pApp->pModel, "items-changed", G_CALLBACK (onMenuModelInit), pApp);
-        /*(void)*/ g_menu_model_get_n_items (pApp->pModel);
+        g_menu_model_get_n_items (pApp->pModel);
     }
     else
     {
@@ -1269,9 +1252,9 @@ static void onDisconnected (GDBusConnection *pConnection G_GNUC_UNUSED, const gc
     self->pPrivate->nDisconnectKill = g_timeout_add (250, disconnectedKill, self);
 }
 
-static void indicator_application_init (IndicatorApplication *self)
+static void indicatorApplication_init (IndicatorApplication *self)
 {
-    self->pPrivate = indicator_application_get_instance_private (self);
+    self->pPrivate = indicatorApplication_get_instance_private (self);
     self->pPrivate->pServiceProxyCancel = NULL;
     self->pPrivate->pServiceProxy = NULL;
     self->pPrivate->dThemeDirs = NULL;

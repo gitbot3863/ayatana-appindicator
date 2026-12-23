@@ -4,7 +4,7 @@
 
 G_BEGIN_DECLS
 
-#define APPLICATION_SERVICE_APPSTORE_TYPE (application_service_appstore_get_type ())
+#define APPLICATION_SERVICE_APPSTORE_TYPE (applicationServiceAppstore_get_type ())
 #define APPLICATION_SERVICE_APPSTORE(pObject) (G_TYPE_CHECK_INSTANCE_CAST ((pObject), APPLICATION_SERVICE_APPSTORE_TYPE, ApplicationServiceAppstore))
 #define IS_APPLICATION_SERVICE_APPSTORE(pObject) (G_TYPE_CHECK_INSTANCE_TYPE ((pObject), APPLICATION_SERVICE_APPSTORE_TYPE))
 
@@ -33,8 +33,8 @@ typedef struct
     void (*onApplicationLabelChanged)(ApplicationServiceAppstore *pAppstore, gint, const gchar *, const gchar *, gpointer);
 } ApplicationServiceAppstoreClass;
 
-ApplicationServiceAppstore* application_service_appstore_new (void);
-GType application_service_appstore_get_type (void);
+ApplicationServiceAppstore* applicationServiceAppstore_new (void);
+GType applicationServiceAppstore_get_type (void);
 void  applicationServiceAppstoreApplicationAdd (ApplicationServiceAppstore * pAppstore, const gchar *sDbusName, const gchar *sDbusObject);
 gchar** applicationServiceAppstoreApplicationGetList (ApplicationServiceAppstore *pAppstore);
 

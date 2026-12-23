@@ -19,7 +19,7 @@ enum
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-G_DEFINE_TYPE_WITH_PRIVATE (ApplicationServiceWatcher, application_service_watcher, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (ApplicationServiceWatcher, applicationServiceWatcher, G_TYPE_OBJECT)
 
 static void onMethodCall (GDBusConnection *pConnection G_GNUC_UNUSED, const gchar *sSender G_GNUC_UNUSED, const gchar *sObjectPath G_GNUC_UNUSED, const gchar *sInterfaceName G_GNUC_UNUSED, const gchar *sMethodName, GVariant *pParameters, GDBusMethodInvocation *pInvocation, gpointer pUserData)
 {
@@ -137,9 +137,9 @@ static void onNameLost (GDBusConnection *pConnection G_GNUC_UNUSED, const gchar 
     g_warning ("Unable to acquire D-Bus name '%s'", sName);
 }
 
-static void application_service_watcher_init (ApplicationServiceWatcher *self)
+static void applicationServiceWatcher_init (ApplicationServiceWatcher *self)
 {
-    self->pPrivate = application_service_watcher_get_instance_private (self);
+    self->pPrivate = applicationServiceWatcher_get_instance_private (self);
     self->pPrivate->pAppstore = NULL;
     self->pPrivate->pConnection = NULL;
     self->pPrivate->nDbusRegistration = 0;
@@ -165,12 +165,12 @@ static void applicationServiceWatcherDispose (GObject *pObject)
     g_clear_object (&self->pPrivate->pConnection);
     g_clear_object (&self->pPrivate->pAppstore);
 
-    G_OBJECT_CLASS (application_service_watcher_parent_class)->dispose (pObject);
+    G_OBJECT_CLASS (applicationServiceWatcher_parent_class)->dispose (pObject);
 }
 
 static void applicationServiceWatcherFinalize (GObject *pObject)
 {
-    G_OBJECT_CLASS (application_service_watcher_parent_class)->finalize (pObject);
+    G_OBJECT_CLASS (applicationServiceWatcher_parent_class)->finalize (pObject);
 }
 
 static void applicationServiceWatcherSetProperty (GObject *pObject G_GNUC_UNUSED, guint nProperty G_GNUC_UNUSED, const GValue *pValue G_GNUC_UNUSED, GParamSpec *pSpec G_GNUC_UNUSED)
@@ -205,7 +205,7 @@ static void applicationServiceWatcherGetProperty (GObject *pObject, guint nPrope
     }
 }
 
-ApplicationServiceWatcher* application_service_watcher_new (ApplicationServiceAppstore *pAppstore)
+ApplicationServiceWatcher* applicationServiceWatcher_new (ApplicationServiceAppstore *pAppstore)
 {
     GObject *pObject = g_object_new (APPLICATION_SERVICE_WATCHER_TYPE, NULL);
     ApplicationServiceWatcher *self = APPLICATION_SERVICE_WATCHER (pObject);
@@ -215,7 +215,7 @@ ApplicationServiceWatcher* application_service_watcher_new (ApplicationServiceAp
     return self;
 }
 
-static void application_service_watcher_class_init (ApplicationServiceWatcherClass *pClass)
+static void applicationServiceWatcher_class_init (ApplicationServiceWatcherClass *pClass)
 {
     GObjectClass *pObjectClass = G_OBJECT_CLASS (pClass);
     pObjectClass->dispose = applicationServiceWatcherDispose;
