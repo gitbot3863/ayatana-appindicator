@@ -51,6 +51,8 @@ int main (int argc G_GNUC_UNUSED, char **argv G_GNUC_UNUSED)
 
     if (bRemote)
     {
+        g_object_unref (pApplication);
+
         return 0;
     }
 

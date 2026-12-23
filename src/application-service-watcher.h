@@ -1,5 +1,4 @@
-#ifndef __APPLICATION_SERVICE_WATCHER_H__
-#define __APPLICATION_SERVICE_WATCHER_H__
+#pragma once
 
 #include <gio/gio.h>
 #include "application-service-appstore.h"
@@ -35,5 +34,3 @@ GType application_service_watcher_get_type (void);
 ApplicationServiceWatcher* application_service_watcher_new (ApplicationServiceAppstore *pAppstore);
 
 G_END_DECLS
-
-#endif

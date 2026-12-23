@@ -1,5 +1,4 @@
-#ifndef __APPLICATION_SERVICE_APPSTORE_H__
-#define __APPLICATION_SERVICE_APPSTORE_H__
+#pragma once
 
 #include <gio/gio.h>
 
@@ -40,5 +39,3 @@ void  applicationServiceAppstoreApplicationAdd (ApplicationServiceAppstore * pAp
 gchar** applicationServiceAppstoreApplicationGetList (ApplicationServiceAppstore *pAppstore);
 
 G_END_DECLS
-
-#endif

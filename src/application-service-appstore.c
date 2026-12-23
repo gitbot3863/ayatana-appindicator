@@ -528,6 +528,19 @@ static void onAppReceiveSignal (GDBusProxy *pProxy G_GNUC_UNUSED, gchar *sSender
     {
         getAllProperties (pApplication);
     }
+
+    nComparison = g_strcmp0 (sSignalName, "XAyatanaCloseMenu");
+
+    if (nComparison == 0 && pApplication->eVisibleState != VISIBLE_STATE_HIDDEN)
+    {
+        gint nPosition = getPosition (pApplication);
+
+        if (nPosition != -1)
+        {
+            GVariant *pVariant = g_variant_new ("(i)", nPosition);
+            emitSignal (pApplication->pAppstore, "ApplicationCloseMenu", pVariant);
+        }
+    }
 }
 
 static void applicationFree (Application *pApplication)

@@ -33,6 +33,9 @@
         <signal name="ApplicationRemoved">
             <arg type="i" name="position" direction="out" />
         </signal>
+        <signal name="ApplicationCloseMenu">
+            <arg type="i" name="position" direction="out" />
+        </signal>
         <signal name="ApplicationIconChanged">
             <arg type="i" name="position" direction="out" />
             <arg type="s" name="icon_name" direction="out" />

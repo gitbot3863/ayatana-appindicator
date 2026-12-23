@@ -945,6 +945,27 @@ static void onSignal (GDBusProxy *pProxy G_GNUC_UNUSED, gchar *sSenderName G_GNU
         onApplicationRemoved (self, nPosition);
     }
 
+    nComparison = g_strcmp0 (sSignalName, "ApplicationCloseMenu");
+
+    if (nComparison == 0)
+    {
+        gint nPosition = 0;
+        g_variant_get (pParameters, "(i)", &nPosition);
+        ApplicationEntry *pApp = (ApplicationEntry*) g_list_nth_data (self->pPrivate->lApplications, nPosition);
+
+        if (pApp == NULL)
+        {
+            g_warning ("Unable to find application at position: %d", nPosition);
+
+            return;
+        }
+
+        if (pApp->cEntry.menu != NULL)
+        {
+            gtk_menu_popdown (pApp->cEntry.menu);
+        }
+    }
+
     nComparison = g_strcmp0 (sSignalName, "ApplicationIconChanged");
 
     if (nComparison == 0)
