@@ -673,7 +673,7 @@ static void applicationAddedFinish (ApplicationEntry *pEntry)
 {
     g_object_ref (pEntry->cEntry.image);
     g_object_ref (pEntry->cEntry.menu);
-    gtk_widget_show (GTK_WIDGET (pEntry->cEntry.image));
+    gtk_widget_set_visible (GTK_WIDGET (pEntry->cEntry.image), pEntry->sLongName != NULL);
     gtk_widget_hide (GTK_WIDGET (pEntry->cEntry.menu));
     IndicatorApplication *self = INDICATOR_APPLICATION (pEntry->cEntry.parent_object);
     self->pPrivate->lApplications = g_list_insert (self->pPrivate->lApplications, pEntry, pEntry->nPosition);
@@ -732,15 +732,19 @@ static void applicationAdded (IndicatorApplication *self, const gchar *sIconName
     pApp->sDbusObject = g_strdup (sDbusObject);
     pApp->sGuide = NULL;
     pApp->sLongName = NULL;
-    gboolean bSuffix = g_str_has_suffix (sIconName, "panel");
 
-    if (!bSuffix)
+    if (sIconName != NULL && sIconName[0] != '\0')
     {
-        pApp->sLongName = g_strdup_printf ("%s-panel", sIconName);
-    }
-    else
-    {
-        pApp->sLongName = g_strdup (sIconName);
+        gboolean bSuffix = g_str_has_suffix (sIconName, "panel");
+
+        if (!bSuffix)
+        {
+            pApp->sLongName = g_strdup_printf ("%s-panel", sIconName);
+        }
+        else
+        {
+            pApp->sLongName = g_strdup (sIconName);
+        }
     }
 
     pApp->cEntry.image = indicator_image_helper (pApp->sLongName);
@@ -979,18 +983,26 @@ static void onSignal (GDBusProxy *pProxy G_GNUC_UNUSED, gchar *sSenderName G_GNU
             pApp->sLongName = NULL;
         }
 
-        gboolean bSuffix = g_str_has_suffix(sIconName, "panel");
-
-        if (!bSuffix)
+        if (sIconName[0] != '\0')
         {
-            pApp->sLongName = g_strdup_printf ("%s-panel", sIconName);
-        }
-        else
-        {
-            pApp->sLongName = g_strdup (sIconName);
+            gboolean bSuffix = g_str_has_suffix (sIconName, "panel");
+
+            if (!bSuffix)
+            {
+                pApp->sLongName = g_strdup_printf ("%s-panel", sIconName);
+            }
+            else
+            {
+                pApp->sLongName = g_strdup (sIconName);
+            }
         }
 
-        indicator_image_helper_update (pApp->cEntry.image, pApp->sLongName);
+        if (pApp->sLongName != NULL)
+        {
+            indicator_image_helper_update (pApp->cEntry.image, pApp->sLongName);
+        }
+
+        gtk_widget_set_visible (GTK_WIDGET (pApp->cEntry.image), pApp->sLongName != NULL);
         nComparison = g_strcmp0 (pApp->cEntry.accessible_desc, sIconDesc);
 
         if (nComparison != 0)
@@ -1046,7 +1058,10 @@ static void onSignal (GDBusProxy *pProxy G_GNUC_UNUSED, gchar *sSenderName G_GNU
                 themeDirRef (self, pApp->sIconThemePath);
             }
 
-            indicator_image_helper_update (pApp->cEntry.image, pApp->sLongName);
+            if (pApp->sLongName != NULL)
+            {
+                indicator_image_helper_update (pApp->cEntry.image, pApp->sLongName);
+            }
         }
 
         g_free(sIconThemePath);
@@ -1134,8 +1149,12 @@ static void onSignal (GDBusProxy *pProxy G_GNUC_UNUSED, gchar *sSenderName G_GNU
 
             if (pApp->cEntry.image != NULL)
             {
-                indicator_image_helper_update (pApp->cEntry.image, pApp->sLongName);
-                gtk_widget_show (GTK_WIDGET (pApp->cEntry.image));
+                if (pApp->sLongName != NULL)
+                {
+                    indicator_image_helper_update (pApp->cEntry.image, pApp->sLongName);
+                }
+
+                gtk_widget_set_visible (GTK_WIDGET (pApp->cEntry.image), pApp->sLongName != NULL);
             }
 
             g_signal_emit (G_OBJECT(self), INDICATOR_OBJECT_SIGNAL_ENTRY_ADDED_ID, 0, &(pApp->cEntry), TRUE);
